@@ -73,8 +73,12 @@ pub fn test_case() {
 
     for (input, result) in inputs.iter() {
         let actual_result = solve(*input);
-        let is_correct = *result == actual_result;
+        let is_correct = if *result == actual_result {
+            "Correct"
+        } else {
+            "Incorrect"
+        };
 
-        println!("{} {:.5} -> {actual_result}", is_correct, input);
+        println!("[{}] {:.5} -> {actual_result}", is_correct, input);
     }
 }

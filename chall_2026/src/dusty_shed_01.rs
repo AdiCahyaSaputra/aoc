@@ -58,7 +58,11 @@ pub fn test_case() {
 
     for (input, (biggest_multiply, least_multiply)) in inputs.iter() {
         let (most_often, least_common) = solve(input);
-        let is_correct = most_often == *biggest_multiply && least_common == *least_multiply;
+        let is_correct = if most_often == *biggest_multiply && least_common == *least_multiply {
+            "Correct"
+        } else {
+            "Incorrect"
+        };
 
         println!("[{is_correct}] most: {most_often}, least: {least_common}");
     }
